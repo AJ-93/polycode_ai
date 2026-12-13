@@ -1,0 +1,52 @@
+app:
+  default_source_language: "Python"
+
+  include_system_info: true
+  max_source_characters: 30000
+
+generation:
+  temperature: 0.1
+  top_p: 0.9
+  max_tokens: 8192
+  timeout: 600
+
+providers:
+  ollama:
+    enabled: true
+    base_url: "http://localhost:11434"
+
+  huggingface:
+    enabled: true
+    provider_type: "openai_compatible"
+    base_url: "http://localhost:8000/v1"
+    api_key_env: "HF_API_KEY"
+
+models:
+  gpt_oss:
+    display_name: "GPT OSS 20B"
+    provider: "ollama"
+    model_id: "gpt-oss:20b"
+    enabled: true
+
+  qwen:
+    display_name: "Qwen 3.5 4B"
+    provider: "ollama"
+    model_id: "qwen3.5:4b"
+    enabled: true
+
+  gemma:
+    display_name: "Gemma 4 12B"
+    provider: "ollama"
+    model_id: "gemma4:12b"
+    enabled: true
+
+  qwen_hf:
+    display_name: "Qwen 4 35B A3B"
+    provider: "huggingface"
+    model_id: "Qwen/Qwen4-35B-A3B"
+    enabled: true
+
+languages:
+  - Python
+  - C++
+  - Rust
